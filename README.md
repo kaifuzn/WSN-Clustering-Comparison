@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/kaifuzn/WSN-Clustering-Comparison/actions/workflows/ci.yml/badge.svg)](https://github.com/kaifuzn/WSN-Clustering-Comparison/actions/workflows/ci.yml)
 
-[Русская версия](README.ru.md) · [Manuscript](paper/manuscript.docx) · [Full results](results/paper/report.md)
+[Русская версия](README.ru.md) · [Full results](results/paper/report.md)
 
 Research artifact for **“Comparative Analysis of K-Means, Fuzzy C-Means, and LEACH for Energy-Efficient Cluster-Head Selection in Wireless Sensor Networks.”** It provides a controlled, reproducible comparison of three cluster-head selection mechanisms under one first-order radio model:
 
@@ -65,12 +65,6 @@ python wsn_full_experiments.py \
 
 On Windows PowerShell, enter the command on one line or replace each trailing `\` with a backtick. Parallel completion order does not affect the sorted CSV outputs or deterministic seeds; runtime measurements naturally depend on the machine and load.
 
-To rebuild the DOCX manuscript from the checked-in paper results and figures:
-
-```bash
-python scripts/build_manuscript.py
-```
-
 ## Experimental design
 
 The baseline uses 100 nodes in a 100×100 m field, initial energy 0.5 J, target cluster-head fraction 0.05, a base station at (50, 150) m, 4,000-bit data packets, seed `20260825`, and a 5,000-round cap.
@@ -95,8 +89,6 @@ Reported metrics include FND/HND/LND, residual and consumed energy, delivered pa
 ├── requirements.txt            # compatible dependency ranges
 ├── requirements-lock.txt       # versions used for the published artifacts
 ├── tests/                       # deterministic core checks
-├── scripts/build_manuscript.py # regenerate the DOCX manuscript
-├── paper/                       # manuscript and editable skeleton
 └── results/paper/               # published data, statistics, figures, and seeds
 ```
 
@@ -120,6 +112,6 @@ The most useful result files are:
 
 ## Citation and license
 
-The manuscript still contains author, affiliation, ORCID, journal, and DOI placeholders. Until those metadata are finalized, cite the article title together with this repository URL and the exact commit used.
+Until the article metadata are finalized, cite the article title together with this repository URL and the exact commit or release used. Replace this provisional citation with the published article citation when a DOI becomes available.
 
 No software or data license has been selected yet. Public visibility alone does not grant reuse rights; add an explicit license before inviting third-party reuse or contributions.

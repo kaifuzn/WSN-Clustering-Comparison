@@ -4,4 +4,3 @@ pandas==3.0.5
 matplotlib==3.11.1
 scipy==1.18.1
 scikit-learn==1.9.0
-python-docx==1.2.0
