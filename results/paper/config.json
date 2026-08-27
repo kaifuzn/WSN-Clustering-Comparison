@@ -1,0 +1,47 @@
+{
+  "simulation": {
+    "n_nodes": 100,
+    "area_side_m": 100.0,
+    "initial_energy_j": 0.5,
+    "p_ch": 0.05,
+    "bs_x": 50.0,
+    "bs_y": 150.0,
+    "data_packet_bits": 4000,
+    "control_packet_bits": 200,
+    "max_rounds": 5000,
+    "replications": 30,
+    "base_seed": 20260825,
+    "kmeans_n_init": 10,
+    "fcm_m": 2.0,
+    "fcm_max_iter": 150,
+    "fcm_tol": 1e-05,
+    "bootstrap_resamples": 2000,
+    "model_control_overhead": false
+  },
+  "radio": {
+    "e_elec": 5e-08,
+    "eps_fs": 1e-11,
+    "eps_mp": 1.3e-15,
+    "e_da": 5e-09
+  },
+  "radio_d0_m": 87.70580193070292,
+  "scenarios": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "algorithms": [
+    "LEACH",
+    "K-Means",
+    "FCM"
+  ],
+  "notes": {
+    "control_overhead": "disabled in controlled baseline",
+    "kmeans_fcm": "geometry-only baselines; CH is nearest physical node to centroid",
+    "round_metrics_default": "stored only for S0 unless --save-all-rounds is used"
+  }
+}

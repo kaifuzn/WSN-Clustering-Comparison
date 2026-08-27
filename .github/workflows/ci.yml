@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run a short end-to-end simulation
+        run: >-
+          python wsn_full_experiments.py
+          --preset smoke
+          --scenarios S0
+          --replications 1
+          --max-rounds 20
+          --bootstrap-resamples 50
+          --no-pdf
+          --output _ci_smoke
+
+      - name: Check generated artifacts
+        run: >-
+          python -c "from pathlib import Path;
+          required=['config.json','run_metrics.csv','summary.csv','statistics.csv','report.md'];
+          missing=[name for name in required if not (Path('_ci_smoke') / name).is_file()];
+          assert not missing, f'Missing artifacts: {missing}'"

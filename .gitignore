@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*.docx
+
+# Local QA and exploratory outputs
+qa_final_skill/
+qa_final_word/
+results_benchmark/
+results_smoke/
+results/reproduced/
+results/generated/
+wsn_results/
+_ci_smoke/
+
+# Temporary files
+*.tmp
+*.log
